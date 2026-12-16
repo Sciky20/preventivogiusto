@@ -313,12 +313,25 @@ export default function Home() {
         </section>
       )}
 
-      <footer className="mt-auto pt-4 text-xs leading-relaxed text-zinc-500">
-        {result?.disclaimer ??
-          "Analisi generata da intelligenza artificiale a scopo puramente indicativo. I prezzi di confronto sono stime basate su medie rilevate online in Italia e non sostituiscono la valutazione di un professionista."}{" "}
-        I link ai negozi possono essere link di affiliazione: se acquisti, potremmo ricevere una commissione senza costi
-        aggiuntivi per te.
-        <span className="mt-2 block">
+      <footer className="mt-auto pt-8 text-xs leading-relaxed text-zinc-500 space-y-4 border-t border-zinc-200 w-full max-w-2xl">
+        <div className="space-y-1">
+          <p className="font-semibold text-zinc-700">Guide Prezzi Riparazioni e Manutenzione:</p>
+          <div className="flex flex-wrap gap-x-4 gap-y-1">
+            <Link href="/preventivo/rifacimento-frizione" className="hover:underline text-blue-600">Costo Frizione</Link>
+            <Link href="/preventivo/cinghia-distribuzione" className="hover:underline text-blue-600">Cinghia Distribuzione</Link>
+            <Link href="/preventivo/dischi-pastiglie-freni" className="hover:underline text-blue-600">Freni</Link>
+            <Link href="/preventivo/sostituzione-turbina" className="hover:underline text-blue-600">Turbina</Link>
+            <Link href="/preventivo/tagliando-completo" className="hover:underline text-blue-600">Tagliando Auto</Link>
+            <Link href="/preventivo/batteria-robot-aspirapolvere" className="hover:underline text-blue-600">Batteria Robot Aspirapolvere</Link>
+          </div>
+        </div>
+        <p>
+          {result?.disclaimer ??
+            "Analisi generata da intelligenza artificiale a scopo puramente indicativo. I prezzi di confronto sono stime basate su medie rilevate online in Italia e non sostituiscono la valutazione di un professionista."}{" "}
+          I link ai negozi possono essere link di affiliazione: se acquisti, potremmo ricevere una commissione senza costi
+          aggiuntivi per te.
+        </p>
+        <span className="block">
           <Link href="/privacy" className="underline">Privacy</Link> ·{" "}
           <Link href="/termini" className="underline">Termini</Link>
         </span>

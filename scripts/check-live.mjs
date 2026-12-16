@@ -5,6 +5,8 @@ const TARGETS = [
   { name: "PreventivoGiusto Homepage", url: "https://preventivogiusto.vercel.app/", checkStatus: 200 },
   { name: "PreventivoGiusto Privacy", url: "https://preventivogiusto.vercel.app/privacy", checkStatus: 200 },
   { name: "PreventivoGiusto Termini", url: "https://preventivogiusto.vercel.app/termini", checkStatus: 200 },
+  { name: "PreventivoGiusto SEO Frizione", url: "https://preventivogiusto.vercel.app/preventivo/rifacimento-frizione", checkStatus: 200 },
+  { name: "PreventivoGiusto Sitemap", url: "https://preventivogiusto.vercel.app/sitemap.xml", checkStatus: 200 },
 ];
 
 async function runLiveCheck() {

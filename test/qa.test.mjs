@@ -184,6 +184,27 @@ test("QA Automated Test Suite", async (t) => {
 
       const terminiRes = await fetch(`${BASE_URL}/termini`);
       assert.strictEqual(terminiRes.status, 200);
+
+      // Check SEO vertical page /preventivo/rifacimento-frizione
+      const seoRes = await fetch(`${BASE_URL}/preventivo/rifacimento-frizione`);
+      assert.strictEqual(seoRes.status, 200, "SEO vertical page should return 200");
+      const seoHtml = await seoRes.text();
+      assert.ok(seoHtml.includes("Costo Rifacimento Frizione Auto"), "SEO page should contain title");
+      assert.ok(seoHtml.includes("FAQPage"), "SEO page should contain FAQPage JSON-LD schema");
+      assert.ok(seoHtml.includes("utm_source=seo_verticale"), "SEO page should contain utm_source");
+      assert.ok(seoHtml.includes("rifacimento-frizione"), "SEO page should contain correct slug in UTM/links");
+
+      // Check sitemap.xml
+      const sitemapRes = await fetch(`${BASE_URL}/sitemap.xml`);
+      assert.strictEqual(sitemapRes.status, 200, "sitemap.xml should return 200");
+      const sitemapXml = await sitemapRes.text();
+      assert.ok(sitemapXml.includes("/preventivo/rifacimento-frizione"), "sitemap should include vertical pages");
+
+      // Check robots.txt
+      const robotsRes = await fetch(`${BASE_URL}/robots.txt`);
+      assert.strictEqual(robotsRes.status, 200, "robots.txt should return 200");
+      const robotsTxt = await robotsRes.text();
+      assert.ok(robotsTxt.includes("sitemap.xml"), "robots.txt should point to sitemap");
     });
   } finally {
     if (nextProcess) nextProcess.kill();
