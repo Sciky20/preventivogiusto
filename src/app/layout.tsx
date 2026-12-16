@@ -16,6 +16,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "PreventivoGiusto Auto",
   description: "Controlla se il preventivo della tua officina è in linea con i prezzi online.",
+  verification: {
+    google: "QThR9LMl1lDEI9PuwgSgYpiZTmHbEW6xzN4OLgYa2zs",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
