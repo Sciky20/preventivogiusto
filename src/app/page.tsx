@@ -142,7 +142,7 @@ export default function Home() {
       const res = await fetch("/api/unlock", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reportId: result.reportId, email }),
+        body: JSON.stringify({ reportId: result.reportId, email , utmSource: typeof window !== 'undefined' ? sessionStorage.getItem('pg_utm_source') || '' : '', utmMedium: typeof window !== 'undefined' ? sessionStorage.getItem('pg_utm_medium') || '' : '' }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error ?? "Impossibile sbloccare il report.");
