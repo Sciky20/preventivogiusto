@@ -49,7 +49,8 @@ async function ensureSchema(db: NonNullable<ReturnType<typeof sql>>) {
 export async function saveReport(id: string, data: FullReport): Promise<void> {
   const db = sql();
   if (!db) {
-    if (process.env.NODE_ENV === "production") throw new Error("PG_DATABASE_URL mancante");
+    const allowMem = process.env.PG_ALLOW_MEMORY_STORE === "1" && !process.env.VERCEL;
+    if (process.env.NODE_ENV === "production" && !allowMem) throw new Error("PG_DATABASE_URL mancante");
     const cutoff = Date.now() - RETENTION_DAYS * 86_400_000;
     for (const [k, v] of mem) if (v.createdAt < cutoff) mem.delete(k);
     mem.set(id, { data, unlocked: false, email: null, createdAt: Date.now() });

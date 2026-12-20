@@ -72,6 +72,8 @@ function startNextServer() {
         PORT: String(PORT),
         PG_GEMINI_API_KEY: "test-api-key",
         PG_GEMINI_API_BASE: `http://localhost:${MOCK_AI_PORT}`,
+        PG_ALLOW_MEMORY_STORE: "1",
+        PG_DATABASE_URL: "",
       },
       stdio: "pipe",
     });
