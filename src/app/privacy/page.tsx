@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Privacy Policy - PreventivoGiusto Auto" };
+export const metadata: Metadata = {
+  title: "Privacy Policy - PreventivoGiusto Auto",
+  description: "Informativa sulla privacy di PreventivoGiusto Auto: trattamento dei dati, cookie e diritti dell'utente.",
+  alternates: {
+    canonical: "https://preventivogiusto.vercel.app/privacy",
+  },
+};
 
 export default function Privacy() {
   return (

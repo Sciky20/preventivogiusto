@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Termini di servizio - PreventivoGiusto Auto" };
+export const metadata: Metadata = {
+  title: "Termini di servizio - PreventivoGiusto Auto",
+  description: "Termini e condizioni di utilizzo del servizio PreventivoGiusto Auto per la verifica dei preventivi officina.",
+  alternates: {
+    canonical: "https://preventivogiusto.vercel.app/termini",
+  },
+};
 
 export default function Termini() {
   return (
