@@ -199,6 +199,37 @@ export default function Home() {
         <p className="text-sm text-zinc-600">
           Carica il preventivo dell&apos;officina e scopri subito se i prezzi sono in linea con la media online.
         </p>
+        <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-left text-sm">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-700">
+            <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-800">Anteprima gratuita</span>
+            <span>Report completo 3,99 € una tantum · nessun abbonamento</span>
+          </div>
+          <details className="mt-2.5">
+            <summary className="cursor-pointer list-none text-xs font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-900">
+              Vedi un esempio di report (fac-simile)
+            </summary>
+            <div className="mt-3 space-y-2 rounded-lg border border-slate-200 bg-white p-3 text-xs text-slate-700">
+              <p className="font-semibold text-slate-900">
+                Fac-simile illustrativo · Tagliando e freni anteriori
+              </p>
+              <div className="flex items-start justify-between gap-2 border-t border-slate-100 pt-2">
+                <span>Olio 5W-30 e filtro olio</span>
+                <span className="shrink-0 rounded bg-emerald-50 px-1.5 py-0.5 font-medium text-emerald-700">In media</span>
+              </div>
+              <div className="flex items-start justify-between gap-2 border-t border-slate-100 pt-2">
+                <span>Dischi e pastiglie ant. (marca non indicata)</span>
+                <span className="shrink-0 rounded bg-amber-50 px-1.5 py-0.5 font-medium text-amber-800">Da chiarire</span>
+              </div>
+              <div className="flex items-start justify-between gap-2 border-t border-slate-100 pt-2">
+                <span>Manodopera stimata</span>
+                <span className="shrink-0 rounded bg-rose-50 px-1.5 py-0.5 font-medium text-rose-700">Sopra media</span>
+              </div>
+              <p className="border-t border-slate-100 pt-2 text-[11px] text-slate-500">
+                Sblocchi l&apos;analisi di tutte le voci e i link ai ricambi compatibili.
+              </p>
+            </div>
+          </details>
+        </div>
       </header>
 
       {status !== "done" && (
