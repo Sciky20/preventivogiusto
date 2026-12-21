@@ -111,9 +111,11 @@ export default function Home() {
     const q = new URLSearchParams(window.location.search);
     const utmSource = q.get("utm_source");
     const utmMedium = q.get("utm_medium");
-    if (utmSource || utmMedium) {
+    const utmCampaign = q.get("utm_campaign");
+    if (utmSource || utmMedium || utmCampaign) {
       sessionStorage.setItem("pg_utm_source", utmSource ?? "");
       sessionStorage.setItem("pg_utm_medium", utmMedium ?? "");
+      sessionStorage.setItem("pg_utm_campaign", utmCampaign ?? "");
     }
     const id = q.get("report");
     if (!id) return;
@@ -142,7 +144,7 @@ export default function Home() {
       const res = await fetch("/api/unlock", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reportId: result.reportId, email , utmSource: typeof window !== 'undefined' ? sessionStorage.getItem('pg_utm_source') || '' : '', utmMedium: typeof window !== 'undefined' ? sessionStorage.getItem('pg_utm_medium') || '' : '' }),
+        body: JSON.stringify({ reportId: result.reportId, email , utmSource: typeof window !== 'undefined' ? sessionStorage.getItem('pg_utm_source') || '' : '', utmMedium: typeof window !== 'undefined' ? sessionStorage.getItem('pg_utm_medium') || '' : '', utmCampaign: typeof window !== 'undefined' ? sessionStorage.getItem('pg_utm_campaign') || '' : '' }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error ?? "Impossibile sbloccare il report.");
@@ -197,12 +199,12 @@ export default function Home() {
       <header>
         <h1 className="text-2xl font-bold tracking-tight">PreventivoGiusto Auto</h1>
         <p className="text-sm text-zinc-600">
-          Carica il preventivo dell&apos;officina e scopri subito se i prezzi sono in linea con la media online.
+          Carica foto o PDF del preventivo: confrontiamo ricambi e manodopera con le fasce di riferimento online in Italia, voce per voce.
         </p>
         <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-left text-sm">
           <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-700">
             <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-800">Anteprima gratuita</span>
-            <span>Report completo 3,99 € una tantum · nessun abbonamento</span>
+            <span>Accesso completo gratuito in fase beta · nessuna carta richiesta</span>
           </div>
           <details className="mt-2.5">
             <summary className="cursor-pointer list-none text-xs font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-900">
@@ -225,7 +227,7 @@ export default function Home() {
                 <span className="shrink-0 rounded bg-rose-50 px-1.5 py-0.5 font-medium text-rose-700">Sopra media</span>
               </div>
               <p className="border-t border-slate-100 pt-2 text-[11px] text-slate-500">
-                Sblocchi l&apos;analisi di tutte le voci e i link ai ricambi compatibili.
+                Nel report completo vedi ogni voce sbloccata con prezzo di confronto e link per verificare i ricambi.
               </p>
             </div>
           </details>
@@ -277,7 +279,7 @@ export default function Home() {
           </div>
           {result.veicolo && <p className="text-sm text-zinc-600">Veicolo rilevato: {result.veicolo}</p>}
 
-          <h2 className="text-lg font-semibold">Semaforo Prezzi</h2>
+          <h2 className="text-lg font-semibold">Verifica voce per voce</h2>
           <ul className="flex flex-col gap-3">
             {result.voci.map((v, i) => (
               <Row key={i} voce={v} />
@@ -305,13 +307,12 @@ export default function Home() {
                   onClick={() => setShowEmail(true)}
                   className="w-full rounded-xl bg-green-600 px-4 py-4 text-base font-bold text-white active:bg-green-700"
                 >
-                  Sblocca Report Completo - 3,99 €
+                  Sblocca tutte le voci (gratis in beta)
                 </button>
               ) : (
                 <form onSubmit={handleUnlock} className="flex flex-col gap-3">
                   <div className="rounded-lg bg-green-50 p-3 text-sm text-green-900">
-                    <strong>Promozione Lancio Beta: oggi il report completo è GRATIS!</strong> Inserisci la tua email
-                    per sbloccare tutte le voci e i link ricambi.
+                    <strong>Fase beta gratuita:</strong> inserisci la tua email per sbloccare tutte le voci e i link ai ricambi. Nessuna carta richiesta.
                   </div>
                   <input
                     type="email"
