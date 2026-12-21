@@ -6,11 +6,13 @@ export async function POST(req: Request) {
   let reportId = "";
   let utmSource = "direct";
   let utmMedium = "none";
+  let utmCampaign = "none";
   try {
     const body = await req.json();
     reportId = typeof body?.reportId === "string" ? body.reportId : "";
     utmSource = typeof body?.utmSource === "string" && body.utmSource.trim() ? body.utmSource.trim().slice(0, 64) : "direct";
     utmMedium = typeof body?.utmMedium === "string" && body.utmMedium.trim() ? body.utmMedium.trim().slice(0, 64) : "none";
+    utmCampaign = typeof body?.utmCampaign === "string" && body.utmCampaign.trim() ? body.utmCampaign.trim().slice(0, 64) : "none";
   } catch {
     return NextResponse.json({ error: "Richiesta non valida." }, { status: 400 });
   }
@@ -43,7 +45,7 @@ export async function POST(req: Request) {
           },
         },
       ],
-      metadata: { reportId, utm_source: utmSource, utm_medium: utmMedium },
+      metadata: { reportId, utm_source: utmSource, utm_medium: utmMedium, utm_campaign: utmCampaign },
       client_reference_id: reportId,
       success_url: `${origin}/?report=${reportId}&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/?report=${reportId}`,
