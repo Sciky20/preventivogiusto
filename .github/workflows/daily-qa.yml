@@ -21,6 +21,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Build Next.js app
+        run: npm run build
+
       - name: Run local test suite (mock AI)
         run: npm test
 
