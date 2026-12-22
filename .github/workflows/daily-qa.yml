@@ -7,6 +7,7 @@ on:
 
 jobs:
   qa:
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -25,6 +26,7 @@ jobs:
         run: npm run build
 
       - name: Run local test suite (mock AI)
+        timeout-minutes: 3
         run: npm test
 
       - name: Run live QA checks (ricambiautocheck.it & preventivogiusto.vercel.app)
