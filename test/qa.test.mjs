@@ -210,7 +210,32 @@ test("QA Automated Test Suite", async (t) => {
       assert.ok(robotsTxt.includes("sitemap.xml"), "robots.txt should point to sitemap");
     });
   } finally {
-    if (nextProcess) nextProcess.kill();
-    if (mockAiServer) mockAiServer.close();
+    if (nextProcess && nextProcess.pid) {
+      const killTree = (sig) => {
+        try {
+          if (process.platform !== "win32") process.kill(-nextProcess.pid, sig);
+          else nextProcess.kill(sig);
+        } catch {}
+      };
+      killTree("SIGTERM");
+      await new Promise((res) => {
+        if (nextProcess.exitCode !== null || nextProcess.signalCode !== null) return res();
+        const timer = setTimeout(() => { killTree("SIGKILL"); res(); }, 1500);
+        timer.unref();
+        nextProcess.once("exit", () => { clearTimeout(timer); res(); });
+      });
+      nextProcess.stdout?.destroy();
+      nextProcess.stderr?.destroy();
+      nextProcess.stdin?.destroy();
+      nextProcess.unref();
+    }
+    if (mockAiServer) {
+      mockAiServer.closeAllConnections?.();
+      await new Promise((res) => {
+        const t = setTimeout(res, 1000);
+        t.unref();
+        mockAiServer.close(() => { clearTimeout(t); res(); });
+      });
+    }
   }
 });
