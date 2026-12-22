@@ -67,6 +67,7 @@ function startMockAiServer() {
 function startNextServer() {
   return new Promise((resolve) => {
     nextProcess = spawn("npm", ["run", "start"], {
+    detached: process.platform !== "win32",
       env: {
         ...process.env,
         PORT: String(PORT),
