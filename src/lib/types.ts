@@ -1,11 +1,6 @@
 export type TipoVoce = "ricambio" | "manodopera" | "materiale_consumo";
 export type Semaforo = "verde" | "giallo" | "rosso";
 
-export interface AffiliateLinks {
-  ebay: string;
-  amazon: string;
-}
-
 export interface VoceAnalizzata {
   descrizione: string;
   tipo: TipoVoce;
@@ -17,8 +12,6 @@ export interface VoceAnalizzata {
   prezzo_medio_stimato: number | null;
   semaforo: Semaforo;
   nota: string;
-  /** Link affiliati: solo per i ricambi sbloccati. */
-  link?: AffiliateLinks;
   /** true = voce riservata al report completo (dettagli rimossi lato server). */
   locked: boolean;
 }

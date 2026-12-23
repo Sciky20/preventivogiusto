@@ -72,9 +72,7 @@ export default function Privacy() {
       <h2 className="pt-2 text-lg font-semibold">7. Cookie e link di affiliazione</h2>
       <p>
         Il sito usa solo archiviazione tecnica locale (ad es. per ricordare la tua scelta sul banner) e non utilizza
-        cookie di profilazione o analytics. I pulsanti verso eBay e Amazon sono link di affiliazione: dopo il clic, i
-        rispettivi siti possono impostare propri cookie, regolati dalle loro informative. Se acquisti, potremmo ricevere
-        una commissione senza costi aggiuntivi per te.
+        cookie di profilazione o analytics.
       </p>
 
       <h2 className="pt-2 text-lg font-semibold">8. I tuoi diritti</h2>

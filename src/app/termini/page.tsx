@@ -45,20 +45,15 @@ export default function Termini() {
         cambiare, essere sospeso o interrotto in qualsiasi momento; report ed email sono conservati al massimo 30 giorni.
       </p>
 
-      <h2 className="pt-2 text-lg font-semibold">5. Link di affiliazione</h2>
-      <p>
-        I link verso eBay e Amazon possono essere di affiliazione: possiamo ricevere una commissione sugli acquisti
-        senza costi aggiuntivi per te. Non siamo parte dei contratti di vendita conclusi su tali siti.
-      </p>
 
-      <h2 className="pt-2 text-lg font-semibold">6. Limitazione di responsabilità</h2>
+      <h2 className="pt-2 text-lg font-semibold">5. Limitazione di responsabilità</h2>
       <p>
         Il servizio è fornito &quot;così com&apos;è&quot;. Nei limiti di legge, non rispondiamo di decisioni prese
         sulla base dell&apos;analisi né di errori, omissioni o indisponibilità del servizio. Restano salvi i diritti
         inderogabili del consumatore.
       </p>
 
-      <h2 className="pt-2 text-lg font-semibold">7. Legge applicabile</h2>
+      <h2 className="pt-2 text-lg font-semibold">6. Legge applicabile</h2>
       <p>Legge italiana. Per i consumatori è competente il foro del luogo di residenza o domicilio.</p>
 
       <p className="rounded-lg bg-zinc-100 p-3 text-zinc-600">Contatti: simosciky@gmail.com</p>

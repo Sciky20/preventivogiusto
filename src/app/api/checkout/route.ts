@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getReport, unlockReport } from "@/lib/db";
+import { getReport } from "@/lib/db";
 import { getStripe } from "@/lib/stripe";
 
 export async function POST(req: Request) {
@@ -22,12 +22,7 @@ export async function POST(req: Request) {
 
   const stripe = getStripe();
   if (!stripe) {
-    // Modalità demo: sblocco immediato, mai in produzione.
-    if (false) {
-      return NextResponse.json({ error: "Pagamenti non configurati." }, { status: 503 });
-    }
-    await unlockReport(reportId);
-    return NextResponse.json({ url: `/?report=${reportId}&demo=1`, demo: true });
+    return NextResponse.json({ error: "Pagamenti non configurati." }, { status: 503 });
   }
 
   const origin = new URL(req.url).origin;

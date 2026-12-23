@@ -164,8 +164,7 @@ test("QA Automated Test Suite", async (t) => {
       // Server-side masking verification
       assert.strictEqual(data.voci[0].locked, false, "First item should be unlocked");
       assert.strictEqual(data.voci[1].locked, true, "Second item should be locked server-side");
-      assert.ok(data.voci[0].link?.ebay, "Unlocked ricambio should have affiliate eBay link");
-      assert.ok(data.voci[0].link?.amazon, "Unlocked ricambio should have affiliate Amazon link");
+  assert.strictEqual(data.voci[0].link, undefined, "Quote items must not include external link field");
     });
 
     await t.test("4. Responsive layout viewports and static pages check", async () => {
