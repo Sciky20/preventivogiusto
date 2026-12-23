@@ -38,6 +38,9 @@ async function ensureSchema(db: NonNullable<ReturnType<typeof sql>>) {
         created_at TIMESTAMPTZ NOT NULL DEFAULT now()
       )`;
     await db`ALTER TABLE reports ADD COLUMN IF NOT EXISTS user_email TEXT`;
+  await db`ALTER TABLE reports ADD COLUMN IF NOT EXISTS utm_source TEXT`;
+  await db`ALTER TABLE reports ADD COLUMN IF NOT EXISTS utm_medium TEXT`;
+  await db`ALTER TABLE reports ADD COLUMN IF NOT EXISTS utm_campaign TEXT`;
   })().catch((e) => {
     schemaReady = null;
     throw e;
@@ -79,7 +82,13 @@ export async function getReport(id: string): Promise<Row | null> {
 }
 
 /** Sblocca il report (pagamento o Beta con email). Ritorna true se il report esiste. */
-export async function unlockReport(id: string, email?: string): Promise<boolean> {
+export interface UtmFields {
+  source?: string | null;
+  medium?: string | null;
+  campaign?: string | null;
+}
+
+export async function unlockReport(id: string, email?: string, utm?: UtmFields): Promise<boolean> {
   if (!REPORT_ID_RE.test(id)) return false;
   const db = sql();
   if (!db) {
@@ -91,8 +100,7 @@ export async function unlockReport(id: string, email?: string): Promise<boolean>
   }
   await ensureSchema(db);
   const rows = await db`
-    UPDATE reports SET unlocked = true, user_email = COALESCE(${email ?? null}, user_email)
-    WHERE id = ${id} RETURNING id`;
+    UPDATE reports SET unlocked = true, user_email = COALESCE(${email ?? null}, user_email), utm_source = COALESCE(${utm?.source ?? null}, utm_source), utm_medium = COALESCE(${utm?.medium ?? null}, utm_medium), utm_campaign = COALESCE(${utm?.campaign ?? null}, utm_campaign) WHERE id = ${id} RETURNING id`;
   return rows.length > 0;
 }
 
