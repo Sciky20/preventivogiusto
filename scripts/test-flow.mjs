@@ -18,7 +18,7 @@ const r = await a.json();
 check("reportId UUID presente", /^[0-9a-f-]{36}$/.test(r.reportId ?? ""));
 check("unlocked=false all'inizio", r.unlocked === false);
 const lockedN = r.voci.filter((v) => v.locked).length;
-check("prima voce sbloccata con link", !r.voci[0].locked && !!r.voci[0].link?.ebay && !!r.voci[0].link?.amazon);
+check("prima voce sbloccata senza campo link", !r.voci[0].locked && !r.voci[0].link);
 check("voci successive oscurate lato server", lockedN >= 1 && r.voci.filter((v) => v.locked).every((v) => v.prezzo == null && !v.link && v.descrizione.startsWith("Voce riservata")));
 const id = r.reportId;
 
@@ -52,8 +52,6 @@ const g2 = await (await fetch(`${BASE}/api/report/${id}`)).json();
 check("dopo sblocco: unlocked=true (persistito)", g2.unlocked === true);
 check("tutte le voci visibili con prezzo", g2.voci.every((v) => !v.locked && v.prezzo != null));
 const ric = g2.voci.filter((v) => v.tipo === "ricambio");
-check("link affiliati su tutti i ricambi", ric.length > 0 && ric.every((v) => v.link?.ebay && v.link?.amazon));
-check("codici affiliati reali nei link", ric.every((v) => v.link.ebay.includes("campid=5339253914") && v.link.amazon.includes("tag=ricambirobot-21")));
 check("totale invariato", g2.totale_preventivo === r.totale_preventivo);
 console.log("  voci sbloccate:", g2.voci.map((v) => `${v.descrizione} (${v.prezzo} €, ${v.semaforo})`).join(" | "));
 

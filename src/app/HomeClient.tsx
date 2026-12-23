@@ -73,26 +73,6 @@ function Row({ voce }: { voce: VoceAnalizzata }) {
         )}
       </div>
       {voce.nota && <p className="mt-2 text-sm text-zinc-600">{voce.nota}</p>}
-      {voce.link && (
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          <a
-            href={voce.link.ebay}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-            className="rounded-lg bg-blue-600 px-3 py-3 text-center text-sm font-semibold text-white active:bg-blue-700"
-          >
-            Confronta su eBay
-          </a>
-          <a
-            href={voce.link.amazon}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-            className="rounded-lg bg-amber-400 px-3 py-3 text-center text-sm font-semibold text-zinc-900 active:bg-amber-500"
-          >
-            Vedi su Amazon
-          </a>
-        </div>
-      )}
     </li>
   );
 }

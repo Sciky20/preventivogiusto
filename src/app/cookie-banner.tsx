@@ -24,8 +24,7 @@ export default function CookieBanner() {
       className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md rounded-2xl bg-zinc-900 p-4 text-sm text-white shadow-xl"
     >
       <p>
-        Usiamo solo archiviazione tecnica necessaria al funzionamento: nessun cookie di profilazione o analytics. I
-        link a eBay e Amazon sono di affiliazione. Dettagli in{" "}
+        Usiamo solo archiviazione tecnica necessaria al funzionamento: nessun cookie di profilazione o analytics. Dettagli in{" "}
         <Link href="/privacy" className="underline">Privacy</Link>.
       </p>
       <button

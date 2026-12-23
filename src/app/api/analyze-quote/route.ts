@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { buildAffiliateLinks } from "@/lib/affiliate";
 import { saveReport } from "@/lib/db";
 import { toView } from "@/lib/report";
 import type {
@@ -210,10 +209,6 @@ export async function POST(req: Request) {
           ? (v.semaforo as Semaforo)
           : "giallo",
         nota: typeof v.nota === "string" ? v.nota : "",
-        link:
-          tipo === "ricambio"
-            ? buildAffiliateLinks(descrizione, oem, veicolo)
-            : undefined,
       };
     });
 
