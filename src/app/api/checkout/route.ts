@@ -1,8 +1,26 @@
 import { NextResponse } from "next/server";
-import { getReport } from "@/lib/db";
+import { REPORT_ID_RE, checkRateLimit, getReport } from "@/lib/db";
+import {
+  NO_STORE_HEADERS,
+  REPORT_CURRENCY,
+  REPORT_PRICE_CENTS,
+  cleanUtm,
+  getAppUrl,
+  getClientIpHash,
+} from "@/lib/security";
 import { getStripe } from "@/lib/stripe";
 
+const json = (body: unknown, status = 200, extraHeaders?: Record<string, string>) =>
+  NextResponse.json(body, { status, headers: { ...NO_STORE_HEADERS, ...extraHeaders } });
+
 export async function POST(req: Request) {
+  const rl = await checkRateLimit(`checkout:10m:${getClientIpHash(req)}`, 15, 600);
+  if (!rl.allowed) {
+    return json({ error: "Troppi tentativi ravvicinati. Riprova tra poco." }, 429, {
+      "Retry-After": String(rl.retryAfter),
+    });
+  }
+
   let reportId = "";
   let utmSource = "direct";
   let utmMedium = "none";
@@ -10,22 +28,26 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     reportId = typeof body?.reportId === "string" ? body.reportId : "";
-    utmSource = typeof body?.utmSource === "string" && body.utmSource.trim() ? body.utmSource.trim().slice(0, 64) : "direct";
-    utmMedium = typeof body?.utmMedium === "string" && body.utmMedium.trim() ? body.utmMedium.trim().slice(0, 64) : "none";
-    utmCampaign = typeof body?.utmCampaign === "string" && body.utmCampaign.trim() ? body.utmCampaign.trim().slice(0, 64) : "none";
+    utmSource = cleanUtm(body?.utmSource) ?? "direct";
+    utmMedium = cleanUtm(body?.utmMedium) ?? "none";
+    utmCampaign = cleanUtm(body?.utmCampaign) ?? "none";
   } catch {
-    return NextResponse.json({ error: "Richiesta non valida." }, { status: 400 });
+    return json({ error: "Richiesta non valida." }, 400);
   }
+  if (!REPORT_ID_RE.test(reportId)) {
+    return json({ error: "Report non trovato." }, 404);
+  }
+
   const row = await getReport(reportId);
-  if (!row) return NextResponse.json({ error: "Report non trovato." }, { status: 404 });
-  if (row.unlocked) return NextResponse.json({ url: `/?report=${reportId}` });
+  if (!row) return json({ error: "Report non trovato." }, 404);
+  if (row.unlocked) return json({ url: `/?report=${reportId}` });
 
   const stripe = getStripe();
   if (!stripe) {
-    return NextResponse.json({ error: "Pagamenti non configurati." }, { status: 503 });
+    return json({ error: "Pagamenti non configurati." }, 503);
   }
 
-  const origin = new URL(req.url).origin;
+  const origin = getAppUrl();
   try {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
@@ -34,20 +56,25 @@ export async function POST(req: Request) {
         {
           quantity: 1,
           price_data: {
-            currency: "eur",
-            unit_amount: 399,
+            currency: REPORT_CURRENCY,
+            unit_amount: REPORT_PRICE_CENTS,
             product_data: { name: "PreventivoGiusto Auto - Report completo" },
           },
         },
       ],
-      metadata: { reportId, utm_source: utmSource, utm_medium: utmMedium, utm_campaign: utmCampaign },
+      metadata: {
+        reportId,
+        utm_source: utmSource,
+        utm_medium: utmMedium,
+        utm_campaign: utmCampaign,
+      },
       client_reference_id: reportId,
       success_url: `${origin}/?report=${reportId}&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/?report=${reportId}`,
     });
-    return NextResponse.json({ url: session.url });
+    return json({ url: session.url });
   } catch (e) {
-    console.error("checkout failure", e);
-    return NextResponse.json({ error: "Impossibile avviare il pagamento." }, { status: 502 });
+    console.error("checkout failure", e instanceof Error ? e.message : "unknown");
+    return json({ error: "Impossibile avviare il pagamento." }, 502);
   }
 }

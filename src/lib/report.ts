@@ -25,6 +25,7 @@ export function toView(id: string, full: FullReport, unlocked: boolean): ReportV
     risparmio_potenziale: full.risparmio_potenziale,
     voci,
     totale_voci: voci.length,
+    ...(full.reconciliation_alerts?.length ? { reconciliation_alerts: full.reconciliation_alerts } : {}),
     disclaimer: full.disclaimer,
   };
 }

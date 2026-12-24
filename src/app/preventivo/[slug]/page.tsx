@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SEO_VERTICALS, getSeoVertical } from "@/lib/seo-verticals";
+import { safeJsonLd } from "@/lib/security";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -95,7 +96,7 @@ export default async function SeoVerticalPage({ params }: PageProps) {
     <div className="min-h-screen bg-zinc-50 text-zinc-900">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
 
       <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/95 backdrop-blur">
