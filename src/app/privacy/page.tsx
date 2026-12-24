@@ -58,8 +58,7 @@ export default function Privacy() {
 
       <h2 className="pt-2 text-lg font-semibold">5. Destinatari e trasferimenti</h2>
       <p>
-        I dati sono trattati da fornitori che agiscono come responsabili del trattamento: Google (elaborazione AI),
-        Neon (database) e il fornitore di hosting. Alcuni possono trattare dati al di fuori
+        I dati sono trattati da fornitori che agiscono come responsabili del trattamento: Google (elaborazione AI), Neon (database), Vercel (hosting) e Stripe (gestione pagamenti, quando attivi). Alcuni possono trattare dati al di fuori
         dello Spazio Economico Europeo, sulla base di decisioni di adeguatezza o clausole contrattuali standard.
       </p>
 
@@ -69,7 +68,7 @@ export default function Privacy() {
         email associata) sono conservati <strong>al massimo 30 giorni</strong> e poi cancellati automaticamente.
       </p>
 
-      <h2 className="pt-2 text-lg font-semibold">7. Cookie e link di affiliazione</h2>
+      <h2 className="pt-2 text-lg font-semibold">7. Cookie e archiviazione locale</h2>
       <p>
         Il sito usa solo archiviazione tecnica locale (ad es. per ricordare la tua scelta sul banner) e non utilizza
         cookie di profilazione o analytics.

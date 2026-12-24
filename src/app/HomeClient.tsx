@@ -106,6 +106,7 @@ export default function Home() {
         if (!r.ok) throw new Error(d?.error ?? "Report non trovato.");
         setResult(d as ReportView);
         setStatus("done");
+        if (sid) window.history.replaceState(null, "", `/?report=${encodeURIComponent(id)}`);
       })
       .catch((e) => {
         setError(e instanceof Error ? e.message : "Errore imprevisto.");
@@ -207,7 +208,7 @@ export default function Home() {
                 <span className="shrink-0 rounded bg-rose-50 px-1.5 py-0.5 font-medium text-rose-700">Sopra media</span>
               </div>
               <p className="border-t border-slate-100 pt-2 text-[11px] text-slate-500">
-                Nel report completo vedi ogni voce sbloccata con prezzo di confronto e link per verificare i ricambi.
+                Nel report completo vedi ogni voce sbloccata con prezzo di confronto e nota tecnica.
               </p>
             </div>
           </details>
@@ -268,7 +269,7 @@ export default function Home() {
 
           {result.unlocked && (
             <p className="rounded-xl bg-green-50 p-3 text-sm font-medium text-green-800">
-              Report completo sbloccato: tutte le voci e i link ai ricambi sono visibili.
+              Report completo sbloccato: tutte le voci sono visibili.
             </p>
           )}
           {error && (
@@ -279,7 +280,7 @@ export default function Home() {
           {locked > 0 && (
             <div className="sticky bottom-3 rounded-2xl bg-white p-4 shadow-lg ring-1 ring-zinc-200">
               <p className="mb-3 text-sm text-zinc-700">
-                Altre {locked} voci analizzate: prezzi di confronto, semafori e link ai ricambi.
+                Altre {locked} voci analizzate: prezzi di confronto e semafori.
               </p>
               {!showEmail ? (
                 <button
@@ -292,7 +293,7 @@ export default function Home() {
               ) : (
                 <form onSubmit={handleUnlock} className="flex flex-col gap-3">
                   <div className="rounded-lg bg-green-50 p-3 text-sm text-green-900">
-                    <strong>Fase beta gratuita:</strong> inserisci la tua email per sbloccare tutte le voci e i link ai ricambi. Nessuna carta richiesta.
+                    <strong>Fase beta gratuita:</strong> inserisci la tua email per sbloccare tutte le voci del report. Nessuna carta richiesta.
                   </div>
                   <input
                     type="email"
@@ -340,8 +341,6 @@ export default function Home() {
         <p>
           {result?.disclaimer ??
             "Analisi generata da intelligenza artificiale a scopo puramente indicativo. I prezzi di confronto sono stime basate su medie rilevate online in Italia e non sostituiscono la valutazione di un professionista."}{" "}
-          I link ai negozi possono essere link di affiliazione: se acquisti, potremmo ricevere una commissione senza costi
-          aggiuntivi per te.
         </p>
         <span className="block">
           <Link href="/privacy" className="underline">Privacy</Link> ·{" "}

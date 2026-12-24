@@ -23,6 +23,7 @@ export interface AnalisiPreventivo {
   voci: VoceAnalizzata[];
   /** Numero totale di voci rilevate (incluse quelle bloccate). */
   totale_voci: number;
+  reconciliation_alerts?: string[];
   disclaimer: string;
 }
 
@@ -32,6 +33,7 @@ export interface FullReport {
   totale_preventivo: number;
   risparmio_potenziale: number;
   voci: Omit<VoceAnalizzata, "locked">[];
+  reconciliation_alerts?: string[];
   disclaimer: string;
 }
 
