@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 
 export default function Termini() {
   return (
-    <main className="mx-auto max-w-2xl space-y-4 px-4 py-8 text-sm leading-relaxed text-zinc-800">
+    <div className="min-h-dvh w-full bg-white text-zinc-800">
+      <main className="mx-auto max-w-2xl space-y-4 px-4 py-8 text-sm leading-relaxed">
       <Link href="/" className="text-zinc-600 underline">← Torna al servizio</Link>
       <h1 className="text-2xl font-bold">Termini e condizioni di servizio</h1>
       <p className="text-zinc-500">Ultimo aggiornamento: dicembre 2026.</p>
@@ -57,6 +58,7 @@ export default function Termini() {
       <p>Legge italiana. Per i consumatori è competente il foro del luogo di residenza o domicilio.</p>
 
       <p className="rounded-lg bg-zinc-100 p-3 text-zinc-600">Contatti: simosciky@gmail.com</p>
-    </main>
+      </main>
+    </div>
   );
 }

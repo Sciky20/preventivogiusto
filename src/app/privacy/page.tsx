@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <main className="mx-auto max-w-2xl space-y-4 px-4 py-8 text-sm leading-relaxed text-zinc-800">
+    <div className="min-h-dvh w-full bg-white text-zinc-800">
+      <main className="mx-auto max-w-2xl space-y-4 px-4 py-8 text-sm leading-relaxed">
       <Link href="/" className="text-zinc-600 underline">← Torna al servizio</Link>
       <h1 className="text-2xl font-bold">Informativa sulla privacy</h1>
       <p className="text-zinc-500">Ai sensi degli artt. 13-14 del Regolamento (UE) 2016/679 (GDPR). Ultimo aggiornamento: dicembre 2026.</p>
@@ -70,8 +71,10 @@ export default function Privacy() {
 
       <h2 className="pt-2 text-lg font-semibold">7. Cookie e archiviazione locale</h2>
       <p>
-        Il sito usa solo archiviazione tecnica locale (ad es. per ricordare la tua scelta sul banner) e non utilizza
-        cookie di profilazione o analytics.
+        Il sito non utilizza cookie di profilazione, analytics né archiviazione locale (localStorage o
+        sessionStorage) per tracciamento o attribuzione pubblicitaria. Eventuali meccanismi tecnici sono limitati
+        allo stretto necessario per funzionamento e sicurezza del servizio (inclusa la verifica anti-bot
+        Cloudflare Turnstile, quando attiva).
       </p>
 
       <h2 className="pt-2 text-lg font-semibold">8. I tuoi diritti</h2>
@@ -80,6 +83,7 @@ export default function Privacy() {
         simosciky@gmail.com. Hai diritto di proporre reclamo al Garante per la protezione dei dati personali
         (garanteprivacy.it).
       </p>
-    </main>
+      </main>
+    </div>
   );
 }

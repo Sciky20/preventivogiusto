@@ -78,7 +78,7 @@ function startNextServer() {
         PG_GEMINI_API_BASE: `http://localhost:${MOCK_AI_PORT}`,
         PG_ALLOW_MEMORY_STORE: "1",
         PG_DATABASE_URL: "",
-        PG_RL_ANALYZE_10M: "10",
+        PG_RL_ANALYZE_10M: "12",
         PG_STRIPE_SECRET_KEY: "",
         CRON_SECRET: "",
       },
@@ -117,6 +117,10 @@ test("QA Automated Test Suite", async (t) => {
       assert.ok(html.includes("PreventivoGiusto Auto"), "Homepage should contain title");
       assert.ok(html.includes("Carica foto o PDF"), "Homepage should contain upload CTA");
       assert.ok(!/affiliazi/i.test(html), "Homepage must not contain commercial partner clauses");
+      assert.ok(!html.includes("Informativa cookie") && !html.includes("pg_cookie_notice_ok"), "Cookie banner must be removed");
+      const mainClose = html.indexOf("</main>");
+      const footerOpen = html.indexOf("<footer");
+      assert.ok(mainClose > 0 && footerOpen > mainClose, "Footer should be placed outside <main>");
     });
 
     await t.test("2. API Input Validation: Missing file in form", async () => {
@@ -170,6 +174,30 @@ test("QA Automated Test Suite", async (t) => {
       form.append("file", new Blob([`%PDF-1.4\n${pages}\n%%EOF`], { type: "application/pdf" }), "big.pdf");
       const res = await fetch(`${BASE_URL}/api/analyze-quote`, { method: "POST", body: form });
       assert.strictEqual(res.status, 413, "Oversized page count must return 413");
+    });
+
+    await t.test("2h. API Security: Reject PDF larger than 4 MiB (413)", async () => {
+      const oversize = Buffer.alloc(4 * 1024 * 1024 + 100, 0x20);
+      Buffer.from("%PDF-1.4\n").copy(oversize, 0);
+      const form = new FormData();
+      form.append("file", new Blob([oversize], { type: "application/pdf" }), "over4mb.pdf");
+      const res = await fetch(`${BASE_URL}/api/analyze-quote`, { method: "POST", body: form });
+      assert.strictEqual(res.status, 413, "PDF over 4 MiB must return 413");
+      const json = await res.json();
+      assert.strictEqual(json.error, "File troppo grande (max 4 MB).");
+    });
+
+    await t.test("2i. API Security: Reject image larger than 4 MiB (413)", async () => {
+      const oversize = Buffer.alloc(4 * 1024 * 1024 + 100, 0x00);
+      oversize[0] = 0xff;
+      oversize[1] = 0xd8;
+      oversize[2] = 0xff;
+      const form = new FormData();
+      form.append("file", new Blob([oversize], { type: "image/jpeg" }), "over4mb.jpg");
+      const res = await fetch(`${BASE_URL}/api/analyze-quote`, { method: "POST", body: form });
+      assert.strictEqual(res.status, 413, "Image over 4 MiB must return 413");
+      const json = await res.json();
+      assert.strictEqual(json.error, "File troppo grande (max 4 MB).");
     });
 
     let createdReportId = "";

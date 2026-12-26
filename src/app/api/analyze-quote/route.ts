@@ -18,7 +18,7 @@ export const maxDuration = 60;
 
 const MODEL = process.env.PG_GEMINI_MODEL || "gemini-3.5-flash-lite";
 const GEMINI_BASE = process.env.PG_GEMINI_API_BASE || "https://generativelanguage.googleapis.com";
-const MAX_BYTES = 8 * 1024 * 1024;
+const MAX_BYTES = 4 * 1024 * 1024;
 const MAX_ITEMS = 150;
 const REQUEST_DEADLINE_MS = 45_000;
 const PER_ATTEMPT_TIMEOUT_MS = 25_000;
@@ -141,12 +141,12 @@ export async function POST(req: Request) {
     return json({ error: "Il file è vuoto." }, 400);
   }
   if (file.size > MAX_BYTES) {
-    return json({ error: "File troppo grande (max 8 MB)." }, 413);
+    return json({ error: "File troppo grande (max 4 MB)." }, 413);
   }
 
   const buf = Buffer.from(await file.arrayBuffer());
   if (buf.length === 0) return json({ error: "Il file è vuoto." }, 400);
-  if (buf.length > MAX_BYTES) return json({ error: "File troppo grande (max 8 MB)." }, 413);
+  if (buf.length > MAX_BYTES) return json({ error: "File troppo grande (max 4 MB)." }, 413);
 
   const sniffed: AllowedMime | null = detectAllowedMime(buf);
   if (!sniffed || sniffed !== file.type) {
