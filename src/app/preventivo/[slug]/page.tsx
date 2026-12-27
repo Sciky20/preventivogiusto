@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const vertical = getSeoVertical(slug);
   if (!vertical) return {};
 
-  const url = `https://preventivogiusto.vercel.app/preventivo/${vertical.slug}`;
+  const url = `https://www.quotlyx.com/preventivo/${vertical.slug}`;
 
   return {
     title: vertical.titolo,
@@ -52,7 +52,7 @@ export default async function SeoVerticalPage({ params }: PageProps) {
   }
 
   const relatedVerticals = SEO_VERTICALS.filter((v) => v.slug !== vertical.slug);
-  const url = `https://preventivogiusto.vercel.app/preventivo/${vertical.slug}`;
+  const url = `https://www.quotlyx.com/preventivo/${vertical.slug}`;
   const catLabel = vertical.categoria === "Auto" ? "Manutenzione auto" : "Robot aspirapolvere";
 
   const jsonLd = {
@@ -61,8 +61,8 @@ export default async function SeoVerticalPage({ params }: PageProps) {
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: "https://preventivogiusto.vercel.app/" },
-          { "@type": "ListItem", position: 2, name: catLabel, item: "https://preventivogiusto.vercel.app/" },
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.quotlyx.com/" },
+          { "@type": "ListItem", position: 2, name: catLabel, item: "https://www.quotlyx.com/" },
           { "@type": "ListItem", position: 3, name: vertical.keywordPrincipale, item: url },
         ],
       },
@@ -73,7 +73,7 @@ export default async function SeoVerticalPage({ params }: PageProps) {
         provider: {
           "@type": "Organization",
           name: "PreventivoGiusto",
-          url: "https://preventivogiusto.vercel.app",
+          url: "https://www.quotlyx.com",
         },
         areaServed: { "@type": "Country", name: "Italy" },
         serviceType: "Verifica voci preventivo",

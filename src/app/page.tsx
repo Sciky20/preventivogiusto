@@ -3,7 +3,7 @@ import HomeClient from "./HomeClient";
 
 export const metadata: Metadata = {
   alternates: {
-    canonical: "https://preventivogiusto.vercel.app/",
+    canonical: "https://www.quotlyx.com/",
   },
 };
 
@@ -14,7 +14,7 @@ const HOMEPAGE_JSON_LD = {
     {
       "@type": "WebApplication",
       "name": "PreventivoGiusto Auto",
-      "url": "https://preventivogiusto.vercel.app",
+      "url": "https://www.quotlyx.com",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Web",
       "inLanguage": "it-IT",

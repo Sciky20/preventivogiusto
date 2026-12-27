@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://preventivogiusto.vercel.app"),
+  metadataBase: new URL("https://www.quotlyx.com"),
   title: {
     default: "PreventivoGiusto Auto: Controllo Preventivo Meccanico Gratis",
     template: "%s | PreventivoGiusto Auto",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "it_IT",
-    url: "https://preventivogiusto.vercel.app",
+    url: "https://www.quotlyx.com",
     siteName: "PreventivoGiusto Auto",
     title: "PreventivoGiusto Auto: Controlla il Preventivo del Meccanico Gratis",
     description:

@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { SEO_VERTICALS } from "@/lib/seo-verticals";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://preventivogiusto.vercel.app";
+  const baseUrl = "https://www.quotlyx.com";
 
   const staticPages: MetadataRoute.Sitemap = [
     {

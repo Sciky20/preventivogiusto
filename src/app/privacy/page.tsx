@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy - PreventivoGiusto Auto",
   description: "Informativa sulla privacy di PreventivoGiusto Auto: trattamento dei dati, cookie e diritti dell'utente.",
   alternates: {
-    canonical: "https://preventivogiusto.vercel.app/privacy",
+    canonical: "https://www.quotlyx.com/privacy",
   },
 };
 

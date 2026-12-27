@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Termini di servizio - PreventivoGiusto Auto",
   description: "Termini e condizioni di utilizzo del servizio PreventivoGiusto Auto per la verifica dei preventivi officina.",
   alternates: {
-    canonical: "https://preventivogiusto.vercel.app/termini",
+    canonical: "https://www.quotlyx.com/termini",
   },
 };
 
