@@ -13,10 +13,34 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PreventivoGiusto Auto",
-  description: "Confronta ricambi e manodopera di un preventivo auto o robot aspirapolvere con fasce di riferimento online e domande pratiche prima di accettare.",
-  verification: {
-    google: "QThR9LMl1lDEI9PuwgSgYpiZTmHbEW6xzN4OLgYa2zs",
+  metadataBase: new URL("https://preventivogiusto.vercel.app"),
+  title: {
+    default: "PreventivoGiusto Auto: Controllo Preventivo Meccanico Gratis",
+    template: "%s | PreventivoGiusto Auto",
+  },
+  description:
+    "Ti sembra caro il preventivo del meccanico? Carica foto o PDF e confronta gratis ricambi e manodopera con i prezzi medi reali in Italia, voce per voce.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "it_IT",
+    url: "https://preventivogiusto.vercel.app",
+    siteName: "PreventivoGiusto Auto",
+    title: "PreventivoGiusto Auto: Controlla il Preventivo del Meccanico Gratis",
+    description:
+      "Carica foto o PDF del preventivo auto: semaforo voce per voce su ricambi e manodopera in 15 secondi.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "PreventivoGiusto Auto: Controllo Preventivo Meccanico Gratis",
+    description:
+      "Confronta subito il preventivo del meccanico con le medie reali in Italia, voce per voce.",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
