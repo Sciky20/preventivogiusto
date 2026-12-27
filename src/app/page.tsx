@@ -13,7 +13,7 @@ const HOMEPAGE_JSON_LD = {
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "PreventivoGiusto Auto",
+      "name": "Quotlyx",
       "url": "https://www.quotlyx.com",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Web",
@@ -30,7 +30,7 @@ const HOMEPAGE_JSON_LD = {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Come funziona il controllo del preventivo meccanico su PreventivoGiusto Auto?",
+          "name": "Come funziona il controllo del preventivo meccanico su Quotlyx?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Carichi una foto o un PDF del preventivo (oscurando nome e targa). Il sistema legge ricambi, codici OEM e manodopera e li confronta voce per voce con le fasce di prezzo medie rilevate online in Italia."

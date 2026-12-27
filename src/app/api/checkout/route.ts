@@ -58,7 +58,7 @@ export async function POST(req: Request) {
           price_data: {
             currency: REPORT_CURRENCY,
             unit_amount: REPORT_PRICE_CENTS,
-            product_data: { name: "PreventivoGiusto Auto - Report completo" },
+            product_data: { name: "Quotlyx - Report completo" },
           },
         },
       ],

@@ -200,6 +200,31 @@ function Row({ voce }: { voce: VoceAnalizzata }) {
   );
 }
 
+
+function buildWhatsAppMessage(report: ReportView): string {
+  const rec = report as unknown as Record<string, unknown>;
+  const veicolo = typeof rec.veicolo === "string" && rec.veicolo.trim() ? ` per la mia ${rec.veicolo.trim()}` : "";
+  const voci = Array.isArray(report.voci) ? report.voci : [];
+  const daChiarire = voci
+    .filter((v) => {
+      const r = v as unknown as Record<string, unknown>;
+      const s = String(r.semaforo ?? r.stato ?? r.status ?? "").toLowerCase();
+      return !r.locked && (s.includes("ross") || s.includes("giall") || s.includes("alt") || s.includes("warn") || s.includes("red"));
+    })
+    .slice(0, 3)
+    .map((v) => {
+      const r = v as unknown as Record<string, unknown>;
+      return String(r.descrizione ?? r.voce ?? r.nome ?? r.label ?? "").trim();
+    })
+    .filter(Boolean);
+
+  const elenco = daChiarire.length
+    ? `\nIn particolare vorrei capire meglio queste voci: ${daChiarire.join(", ")}.`
+    : "";
+
+  return `Buongiorno, grazie per il preventivo${veicolo}. Prima di confermare l'intervento avrei solo un paio di chiarimenti:${elenco}\nPotrebbe indicarmi la marca dei ricambi previsti (originali o equivalenti) e il dettaglio delle ore di manodopera? Grazie mille!`;
+}
+
 export default function Home() {
   const inputRef = useRef<HTMLInputElement>(null);
   const turnstileContainerRef = useRef<HTMLDivElement>(null);
@@ -211,6 +236,7 @@ export default function Home() {
   const [result, setResult] = useState<ReportView | null>(null);
   const [paying, setPaying] = useState(false);
   const [showEmail, setShowEmail] = useState(false);
+  const [copiedWa, setCopiedWa] = useState(false);
   const [email, setEmail] = useState("");
   const [isDragging, setIsDragging] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -482,7 +508,7 @@ export default function Home() {
               </svg>
             </span>
             <span className="text-sm font-bold tracking-tight text-[#141413] sm:text-base">
-              PreventivoGiusto <span className="font-normal text-stone-500">Auto</span>
+              Quotlyx <span className="font-normal text-stone-500">Auto</span>
             </span>
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
@@ -776,6 +802,57 @@ export default function Home() {
                 Report completo sbloccato: tutte le voci sono visibili.
               </p>
             )}
+          {result.unlocked && (() => {
+            const waText = buildWhatsAppMessage(result);
+            const waHref = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+            return (
+              <div className="overflow-hidden rounded-3xl border border-stone-800 bg-[#141413] text-white shadow-lg">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-6 py-4">
+                  <div className="flex items-center gap-2.5">
+                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
+                    <span className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+                      Kit Negoziazione · Pronto da inviare
+                    </span>
+                  </div>
+                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-stone-300">
+                    Tono collaborativo
+                  </span>
+                </div>
+                <div className="p-6">
+                  <h3 className="text-lg font-bold tracking-tight text-white">
+                    Chiedi chiarimenti al meccanico senza imbarazzo
+                  </h3>
+                  <p className="mt-1 text-sm text-stone-400">
+                    Copia questo messaggio su WhatsApp: chiedere marca dei ricambi e ore di manodopera porta spesso a uno sconto del 15–25%.
+                  </p>
+                  <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.06] p-4 font-sans text-sm leading-relaxed whitespace-pre-line text-stone-100">
+                    {waText}
+                  </div>
+                  <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void navigator.clipboard.writeText(waText);
+                        setCopiedWa(true);
+                        window.setTimeout(() => setCopiedWa(false), 2500);
+                      }}
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-[#141413] transition-all hover:bg-stone-200 active:scale-[0.99]"
+                    >
+                      {copiedWa ? "✓ Messaggio copiato!" : "Copia messaggio"}
+                    </button>
+                    <a
+                      href={waHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-5 py-3 text-sm font-bold text-[#141413] transition-all hover:bg-emerald-400 active:scale-[0.99]"
+                    >
+                      Apri su WhatsApp →
+                    </a>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
             {error && (
               <p role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-800">
                 {error}

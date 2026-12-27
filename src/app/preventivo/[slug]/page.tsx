@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: vertical.metaDescription,
       url,
       type: "article",
-      siteName: "PreventivoGiusto",
+      siteName: "Quotlyx",
       locale: "it_IT",
     },
     twitter: {
@@ -72,7 +72,7 @@ export default async function SeoVerticalPage({ params }: PageProps) {
         description: vertical.metaDescription,
         provider: {
           "@type": "Organization",
-          name: "PreventivoGiusto",
+          name: "Quotlyx",
           url: "https://www.quotlyx.com",
         },
         areaServed: { "@type": "Country", name: "Italy" },
@@ -102,7 +102,7 @@ export default async function SeoVerticalPage({ params }: PageProps) {
       <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3.5">
           <Link href="/" className="text-base font-semibold tracking-tight text-zinc-900">
-            PreventivoGiusto
+            Quotlyx
           </Link>
           <Link
             href={`/?utm_source=seo_verticale&utm_medium=cta_header&utm_campaign=${vertical.slug}`}
@@ -305,7 +305,7 @@ export default async function SeoVerticalPage({ params }: PageProps) {
           <Link href="/privacy" className="hover:text-zinc-900 hover:underline">Privacy</Link>
           <Link href="/termini" className="hover:text-zinc-900 hover:underline">Termini</Link>
         </div>
-        <p>© 2026 PreventivoGiusto</p>
+        <p>© 2026 Quotlyx</p>
       </footer>
     </div>
   );

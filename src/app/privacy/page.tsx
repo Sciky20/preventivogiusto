@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy - PreventivoGiusto Auto",
-  description: "Informativa sulla privacy di PreventivoGiusto Auto: trattamento dei dati, cookie e diritti dell'utente.",
+  title: "Privacy Policy - Quotlyx",
+  description: "Informativa sulla privacy di Quotlyx: trattamento dei dati, cookie e diritti dell'utente.",
   alternates: {
     canonical: "https://www.quotlyx.com/privacy",
   },

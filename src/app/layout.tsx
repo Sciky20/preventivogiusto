@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.quotlyx.com"),
   title: {
-    default: "PreventivoGiusto Auto: Controllo Preventivo Meccanico Gratis",
-    template: "%s | PreventivoGiusto Auto",
+    default: "Quotlyx: Controllo Preventivo Meccanico Gratis",
+    template: "%s | Quotlyx",
   },
   description:
     "Ti sembra caro il preventivo del meccanico? Carica foto o PDF e confronta gratis ricambi e manodopera con i prezzi medi reali in Italia, voce per voce.",
@@ -27,14 +27,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "it_IT",
     url: "https://www.quotlyx.com",
-    siteName: "PreventivoGiusto Auto",
-    title: "PreventivoGiusto Auto: Controlla il Preventivo del Meccanico Gratis",
+    siteName: "Quotlyx",
+    title: "Quotlyx: Controlla il Preventivo del Meccanico Gratis",
     description:
       "Carica foto o PDF del preventivo auto: semaforo voce per voce su ricambi e manodopera in 15 secondi.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "PreventivoGiusto Auto: Controllo Preventivo Meccanico Gratis",
+    title: "Quotlyx: Controllo Preventivo Meccanico Gratis",
     description:
       "Confronta subito il preventivo del meccanico con le medie reali in Italia, voce per voce.",
   },

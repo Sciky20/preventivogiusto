@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Termini di servizio - PreventivoGiusto Auto",
-  description: "Termini e condizioni di utilizzo del servizio PreventivoGiusto Auto per la verifica dei preventivi officina.",
+  title: "Termini di servizio - Quotlyx",
+  description: "Termini e condizioni di utilizzo del servizio Quotlyx per la verifica dei preventivi officina.",
   alternates: {
     canonical: "https://www.quotlyx.com/termini",
   },
@@ -19,7 +19,7 @@ export default function Termini() {
 
       <h2 className="pt-2 text-lg font-semibold">1. Il servizio</h2>
       <p>
-        PreventivoGiusto Auto confronta le voci di un preventivo di riparazione auto con prezzi medi rilevati online in
+        Quotlyx confronta le voci di un preventivo di riparazione auto con prezzi medi rilevati online in
         Italia. Gestito da Simone Scicchitani, persona fisica, a titolo non professionale durante la fase Beta.
       </p>
 
