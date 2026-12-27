@@ -107,51 +107,95 @@ function isAbortError(err: unknown): boolean {
 const eur = (n: number) =>
   n.toLocaleString("it-IT", { style: "currency", currency: "EUR" });
 
-const SEMAFORO_STYLE: Record<Semaforo, { dot: string; label: string; badge: string }> = {
-  verde: { dot: "bg-green-500", label: "In linea con la media", badge: "bg-green-50 text-green-800" },
-  giallo: { dot: "bg-yellow-400", label: "Leggermente superiore", badge: "bg-yellow-50 text-yellow-800" },
-  rosso: { dot: "bg-red-500", label: "Superiore alla media rilevata online", badge: "bg-red-50 text-red-800" },
+const SEMAFORO_STYLE: Record<
+  Semaforo,
+  { dot: string; label: string; badge: string; border: string }
+> = {
+  verde: {
+    dot: "bg-emerald-500",
+    label: "In linea con la media",
+    badge: "bg-emerald-50 text-emerald-800 ring-1 ring-inset ring-emerald-600/20",
+    border: "border-l-emerald-500",
+  },
+  giallo: {
+    dot: "bg-amber-400",
+    label: "Leggermente superiore",
+    badge: "bg-amber-50 text-amber-900 ring-1 ring-inset ring-amber-600/20",
+    border: "border-l-amber-400",
+  },
+  rosso: {
+    dot: "bg-rose-500",
+    label: "Superiore alla media rilevata online",
+    badge: "bg-rose-50 text-rose-800 ring-1 ring-inset ring-rose-600/20",
+    border: "border-l-rose-500",
+  },
 };
 
 function Row({ voce }: { voce: VoceAnalizzata }) {
   const s = SEMAFORO_STYLE[voce.semaforo];
   if (voce.locked) {
     return (
-      <li className="relative overflow-hidden rounded-xl border border-zinc-200 bg-white p-4">
-        <div aria-hidden className="select-none blur-sm">
-          <div className="flex items-center gap-2">
-            <span className={`h-3 w-3 rounded-full ${s.dot}`} />
-            <span className="font-medium">Descrizione della voce del preventivo</span>
+      <li className="relative overflow-hidden rounded-2xl border border-stone-200/90 bg-white/80 p-5 shadow-xs">
+        <div aria-hidden className="select-none blur-[5px] opacity-60">
+          <div className="flex items-center gap-2.5">
+            <span className={`h-2.5 w-2.5 rounded-full ${s.dot}`} />
+            <span className="font-semibold text-[#141413]">Descrizione della voce del preventivo</span>
           </div>
-          <p className="mt-2 text-sm text-zinc-500">
-            Prezzo medio online stimato: 000,00 € · Preventivo: 000,00 €
+          <p className="mt-2.5 text-sm text-stone-500">
+            Prezzo medio online stimato: 120,00 € · Preventivo: 165,00 €
           </p>
+        </div>
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-gradient-to-t from-white/70 via-transparent to-transparent">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white/95 px-3 py-1 text-xs font-medium text-stone-700 shadow-xs">
+            <svg className="h-3.5 w-3.5 text-amber-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path
+                fillRule="evenodd"
+                d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z"
+                clipRule="evenodd"
+              />
+            </svg>
+            Voce inclusa nello sblocco gratuito
+          </span>
         </div>
       </li>
     );
   }
   return (
-    <li className="rounded-xl border border-zinc-200 bg-white p-4">
+    <li
+      className={`rounded-2xl border border-stone-200/90 border-l-4 ${s.border} bg-white p-5 shadow-xs transition-shadow hover:shadow-md`}
+    >
       <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-start gap-2">
-          <span className={`mt-1.5 h-3 w-3 shrink-0 rounded-full ${s.dot}`} />
+        <div className="flex min-w-0 items-start gap-2.5">
+          <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${s.dot}`} />
           <div className="min-w-0">
-            <p className="break-words font-medium leading-snug">{voce.descrizione}</p>
-            <p className="text-xs text-zinc-500">
+            <p className="break-words font-semibold leading-snug text-[#141413]">
+              {voce.descrizione}
+            </p>
+            <p className="mt-0.5 text-xs uppercase tracking-wide text-stone-500">
               {voce.tipo.replace("_", " ")}
               {voce.codice_oem ? ` · OEM ${voce.codice_oem}` : ""}
             </p>
           </div>
         </div>
-        {voce.prezzo != null && <p className="shrink-0 font-semibold">{eur(voce.prezzo)}</p>}
-      </div>
-      <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-        <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${s.badge}`}>{s.label}</span>
-        {voce.prezzo_medio_stimato != null && (
-          <span className="text-zinc-600">Media online: {eur(voce.prezzo_medio_stimato)}</span>
+        {voce.prezzo != null && (
+          <p className="shrink-0 rounded-lg bg-stone-100 px-2.5 py-1 font-mono text-sm font-bold text-[#141413]">
+            {eur(voce.prezzo)}
+          </p>
         )}
       </div>
-      {voce.nota && <p className="mt-2 break-words text-sm text-zinc-600">{voce.nota}</p>}
+      <div className="mt-3.5 flex flex-wrap items-center gap-2 text-xs">
+        <span className={`rounded-full px-2.5 py-1 font-semibold ${s.badge}`}>{s.label}</span>
+        {voce.prezzo_medio_stimato != null && (
+          <span className="text-stone-600">
+            Media online: <strong className="font-semibold text-stone-800">{eur(voce.prezzo_medio_stimato)}</strong>
+          </span>
+        )}
+      </div>
+      {voce.nota && (
+        <p className="mt-3 rounded-xl bg-stone-50 p-3 text-sm leading-relaxed text-stone-700">
+          {voce.nota}
+        </p>
+      )}
     </li>
   );
 }
@@ -421,153 +465,280 @@ export default function Home() {
   const alerts = result?.reconciliation_alerts ?? [];
 
   return (
-    <div className="flex min-h-dvh flex-col bg-zinc-50 text-zinc-900">
-      <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 md:py-10">
-        <header className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-700">
-            <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-800">Anteprima gratuita</span>
-            <span>Accesso completo gratuito in fase beta · nessuna carta richiesta</span>
+    <div className="relative flex min-h-dvh flex-col overflow-x-clip bg-[#FAF9F6] text-[#141413] selection:bg-amber-200 selection:text-[#141413]">
+      {/* Sfumatura ambientale leggerissima in puro CSS */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(217,119,6,0.10),transparent_70%)]"
+      />
+
+      {/* Top Bar minimale */}
+      <nav className="relative z-10 border-b border-stone-200/70 bg-[#FAF9F6]/80 backdrop-blur-md">
+        <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#141413] text-amber-400 shadow-xs">
+              <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </span>
+            <span className="text-sm font-bold tracking-tight text-[#141413] sm:text-base">
+              PreventivoGiusto <span className="font-normal text-stone-500">Auto</span>
+            </span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">PreventivoGiusto Auto</h1>
-          <p className="max-w-2xl text-sm text-zinc-600 sm:text-base">
-            Carica foto o PDF del preventivo: confrontiamo ricambi e manodopera con le fasce di riferimento online in
-            Italia, voce per voce.
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            Beta gratuita · 0 €
+          </span>
+        </div>
+      </nav>
+
+      <main className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6 md:py-12">
+        <header className="max-w-3xl space-y-4">
+          <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-stone-200 bg-white px-3 py-1 text-xs font-medium text-stone-600 shadow-2xs">
+            <span className="font-semibold text-amber-700">Controllo indipendente</span>
+            <span aria-hidden="true" className="text-stone-300">•</span>
+            <span>Analisi in 15 secondi · nessuna carta richiesta</span>
+          </div>
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#141413] sm:text-5xl sm:leading-[1.1]">
+            Ti sembra caro quel preventivo?{" "}
+            <span className="bg-gradient-to-r from-amber-700 to-orange-600 bg-clip-text text-transparent">
+              Controlliamolo insieme.
+            </span>
+          </h1>
+          <p className="max-w-2xl text-base leading-relaxed text-stone-600 sm:text-lg">
+            Carica la foto o il PDF del meccanico: confrontiamo ricambi e manodopera con le medie online in Italia,
+            voce per voce, così sai subito se il prezzo è giusto o cosa chiedere prima di dire sì.
           </p>
         </header>
 
         {showUpload && (
-          <div className="grid gap-6 md:grid-cols-[1.15fr_0.85fr] md:items-start">
-            <section className="flex flex-col gap-4" aria-busy={isBusy}>
-              <div className="rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-sm text-amber-900">
-                <strong>Privacy:</strong> prima di caricare, oscura il tuo <strong>nome</strong> e la{" "}
-                <strong>targa</strong>. Le foto vengono ridimensionate e ripulite da metadati EXIF/GPS direttamente sul
-                tuo dispositivo. I PDF vengono inviati così come sono: assicurati che non contengano dati personali.
-              </div>
-
-              <div
-                onDragEnter={handleDragEnter}
-                onDragOver={handleDragOver}
-                onDragLeave={handleDragLeave}
-                onDrop={handleDrop}
-                className={`rounded-2xl border-2 border-dashed p-5 text-center transition-colors sm:p-7 ${
-                  isDragging
-                    ? "border-zinc-900 bg-zinc-100"
-                    : "border-zinc-300 bg-white hover:border-zinc-400"
-                }`}
-              >
-                <input
-                  ref={inputRef}
-                  id="quote-file-input"
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp,application/pdf"
-                  className="sr-only"
-                  onChange={(e) => {
-                    const selected = e.target.files?.[0];
-                    if (selected) void handleFile(selected);
-                  }}
-                />
-                <p className="text-sm font-medium text-zinc-800">
-                  {isDragging
-                    ? "Rilascia qui il file per avviare il controllo"
-                    : "Trascina qui foto o PDF del preventivo, oppure seleziona un file"}
-                </p>
-                <p id="upload-hint" className="mt-1 text-xs text-zinc-500">
-                  Formati supportati: JPG, PNG, WebP o PDF · max 4 MB
-                </p>
-
-                <button
-                  type="button"
-                  disabled={isBusy || needsTurnstile}
-                  aria-describedby="upload-hint"
-                  onClick={() => inputRef.current?.click()}
-                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-zinc-900 px-5 py-4 text-base font-semibold text-white transition-colors hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-72"
+          <>
+            <div className="grid gap-6 lg:grid-cols-[1.18fr_0.82fr] lg:items-start">
+              {/* Colonna sinistra: Upload + Privacy */}
+              <section className="flex flex-col gap-4" aria-busy={isBusy}>
+                <div
+                  onDragEnter={handleDragEnter}
+                  onDragOver={handleDragOver}
+                  onDragLeave={handleDragLeave}
+                  onDrop={handleDrop}
+                  className={`group relative rounded-3xl border-2 border-dashed p-6 text-center transition-all duration-200 sm:p-9 ${
+                    isDragging
+                      ? "scale-[1.01] border-amber-600 bg-amber-50/70 shadow-lg"
+                      : "border-stone-300 bg-white shadow-sm hover:border-stone-400 hover:shadow-md"
+                  }`}
                 >
-                  {isBusy && (
-                    <span
-                      aria-hidden="true"
-                      className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+                  <input
+                    ref={inputRef}
+                    id="quote-file-input"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,application/pdf"
+                    className="sr-only"
+                    onChange={(e) => {
+                      const selected = e.target.files?.[0];
+                      if (selected) void handleFile(selected);
+                    }}
+                  />
+
+                  <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-stone-100 text-[#141413] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:bg-amber-100 group-hover:text-amber-800">
+                    <svg className="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                    </svg>
+                  </div>
+
+                  <p className="text-base font-semibold text-[#141413]">
+                    {isDragging
+                      ? "Rilascia qui il file per avviare il controllo"
+                      : "Trascina qui foto o PDF del preventivo"}
+                  </p>
+                  <p id="upload-hint" className="mt-1.5 text-xs text-stone-500">
+                    JPG, PNG, WebP o PDF · fino a 4 MB · EXIF/GPS rimossi sul tuo dispositivo
+                  </p>
+
+                  <button
+                    type="button"
+                    disabled={isBusy || needsTurnstile}
+                    aria-describedby="upload-hint"
+                    onClick={() => inputRef.current?.click()}
+                    className="mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-2xl bg-[#141413] px-6 py-4 text-base font-semibold text-white shadow-sm transition-all hover:bg-stone-800 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141413] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-72"
+                  >
+                    {isBusy ? (
+                      <span
+                        aria-hidden="true"
+                        className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"
+                      />
+                    ) : (
+                      <svg className="h-5 w-5 text-amber-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                        <path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z" />
+                      </svg>
+                    )}
+                    {status === "preparing"
+                      ? "Ottimizzazione immagine…"
+                      : status === "uploading"
+                        ? "Analisi in corso…"
+                        : "Carica foto o PDF del preventivo"}
+                  </button>
+
+                  <p aria-live="polite" className="mt-4 min-h-4 text-xs font-medium text-stone-600">
+                    {status === "preparing" && "Ridimensionamento e rimozione metadati EXIF sul tuo dispositivo…"}
+                    {status === "uploading" &&
+                      "Lettura voci e confronto prezzi (di solito 10–30 secondi). Non chiudere la pagina."}
+                    {status === "idle" &&
+                      needsTurnstile &&
+                      "Completa la verifica anti-bot qui sotto per abilitare il caricamento."}
+                  </p>
+                </div>
+
+                {/* Avviso Privacy caldo e compatto */}
+                <div className="flex items-start gap-3 rounded-2xl border border-amber-200/90 bg-amber-50/70 p-4 text-xs leading-relaxed text-amber-950">
+                  <svg className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path
+                      fillRule="evenodd"
+                      d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z"
+                      clipRule="evenodd"
                     />
-                  )}
-                  {status === "preparing"
-                    ? "Ottimizzazione immagine…"
-                    : status === "uploading"
-                      ? "Analisi in corso…"
-                      : "Carica foto o PDF del preventivo"}
-                </button>
+                  </svg>
+                  <p>
+                    <strong>Privacy prima di tutto:</strong> oscura il tuo <strong>nome</strong> e la{" "}
+                    <strong>targa</strong>. Le foto vengono ridimensionate e ripulite da EXIF/GPS sul tuo dispositivo;
+                    per i PDF assicurati che non contengano dati personali.
+                  </p>
+                </div>
 
-                <p aria-live="polite" className="mt-3 min-h-4 text-xs text-zinc-600">
-                  {status === "preparing" && "Ridimensionamento e rimozione metadati EXIF sul tuo dispositivo…"}
-                  {status === "uploading" &&
-                    "Lettura voci e confronto prezzi (di solito 10–30 secondi). Non chiudere la pagina."}
-                  {status === "idle" &&
-                    needsTurnstile &&
-                    "Completa la verifica anti-bot qui sotto per abilitare il caricamento."}
+                {TURNSTILE_SITE_KEY && (
+                  <div className="space-y-2">
+                    <div ref={turnstileContainerRef} className="min-h-[65px]" />
+                    {turnstileError && (
+                      <p role="alert" className="rounded-xl bg-amber-50 p-3 text-xs text-amber-900">
+                        {turnstileError}
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {error && (
+                  <p role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-800">
+                    {error}
+                  </p>
+                )}
+              </section>
+
+              {/* Colonna destra: Anteprima "Scheda Officina" stile SaaS */}
+              <aside className="overflow-hidden rounded-3xl border border-stone-200/90 bg-white shadow-md">
+                <div className="bg-[#141413] px-5 py-4 text-white">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
+                      Esempio di report
+                    </span>
+                    <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-medium text-stone-200">
+                      Fac-simile
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-base font-bold">Tagliando + Freni Anteriori</p>
+                  <p className="text-xs text-stone-400">Confronto automatico su 3 voci principali</p>
+                </div>
+
+                <div className="divide-y divide-stone-100 px-5 py-2 text-xs">
+                  <div className="flex items-center justify-between gap-3 py-3.5">
+                    <div className="flex items-center gap-2.5">
+                      <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500" />
+                      <div>
+                        <p className="font-semibold text-[#141413]">Olio 5W-30 + filtro olio</p>
+                        <p className="text-[11px] text-stone-500">In linea con la media Italia</p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-700">
+                      In media
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 py-3.5">
+                    <div className="flex items-center gap-2.5">
+                      <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400" />
+                      <div>
+                        <p className="font-semibold text-[#141413]">Dischi e pastiglie ant.</p>
+                        <p className="text-[11px] text-stone-500">Marca ricambio non specificata</p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 rounded-full bg-amber-50 px-2 py-0.5 font-semibold text-amber-800">
+                      Da chiarire
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 py-3.5">
+                    <div className="flex items-center gap-2.5">
+                      <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-rose-500" />
+                      <div>
+                        <p className="font-semibold text-[#141413]">Manodopera stimata</p>
+                        <p className="text-[11px] text-stone-500">Tariffa oraria sopra fascia media</p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 rounded-full bg-rose-50 px-2 py-0.5 font-semibold text-rose-700">
+                      Sopra media
+                    </span>
+                  </div>
+                </div>
+
+                <div className="border-t border-stone-100 bg-emerald-50/70 px-5 py-3.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-medium text-emerald-900">Risparmio potenziale rilevato</span>
+                    <span className="font-mono text-sm font-bold text-emerald-700">fino a 140 €</span>
+                  </div>
+                  <p className="mt-1 text-[11px] text-stone-600">
+                    Nel tuo report vedi ogni voce sbloccata con prezzo di confronto e nota tecnica.
+                  </p>
+                </div>
+              </aside>
+            </div>
+
+            {/* Bento Strip "Come funziona" in 3 passi */}
+            <section aria-label="Come funziona" className="grid gap-4 pt-2 sm:grid-cols-3">
+              <div className="rounded-2xl border border-stone-200/80 bg-white p-5 shadow-2xs">
+                <span className="font-mono text-xs font-bold text-amber-700">01</span>
+                <h2 className="mt-2 text-sm font-bold text-[#141413]">Scatta o carica il PDF</h2>
+                <p className="mt-1 text-xs leading-relaxed text-stone-600">
+                  Va bene anche una foto fatta al volo in officina: la comprimiamo e ripuliamo sul tuo telefono.
                 </p>
               </div>
-
-              {TURNSTILE_SITE_KEY && (
-                <div className="space-y-2">
-                  <div ref={turnstileContainerRef} className="min-h-[65px]" />
-                  {turnstileError && (
-                    <p role="alert" className="rounded-lg bg-amber-50 p-2.5 text-xs text-amber-900">
-                      {turnstileError}
-                    </p>
-                  )}
-                </div>
-              )}
-
-              {error && (
-                <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
-                  {error}
+              <div className="rounded-2xl border border-stone-200/80 bg-white p-5 shadow-2xs">
+                <span className="font-mono text-xs font-bold text-amber-700">02</span>
+                <h2 className="mt-2 text-sm font-bold text-[#141413]">Semaforo voce per voce</h2>
+                <p className="mt-1 text-xs leading-relaxed text-stone-600">
+                  Confrontiamo ricambi, codici OEM e manodopera con le fasce di prezzo reali in Italia.
                 </p>
-              )}
+              </div>
+              <div className="rounded-2xl border border-stone-200/80 bg-white p-5 shadow-2xs">
+                <span className="font-mono text-xs font-bold text-amber-700">03</span>
+                <h2 className="mt-2 text-sm font-bold text-[#141413]">Parli chiaro col meccanico</h2>
+                <p className="mt-1 text-xs leading-relaxed text-stone-600">
+                  Sai subito quali voci sono oneste e dove chiedere la marca del ricambio o un chiarimento.
+                </p>
+              </div>
             </section>
-
-            <aside className="rounded-xl border border-slate-200 bg-white p-4 text-left text-sm shadow-sm">
-              <p className="font-semibold text-slate-900">Esempio di report (fac-simile)</p>
-              <p className="mt-0.5 text-xs text-slate-500">Tagliando e freni anteriori</p>
-              <div className="mt-3 space-y-2 text-xs text-slate-700">
-                <div className="flex items-start justify-between gap-2 border-t border-slate-100 pt-2">
-                  <span>Olio 5W-30 e filtro olio</span>
-                  <span className="shrink-0 rounded bg-emerald-50 px-1.5 py-0.5 font-medium text-emerald-700">
-                    In media
-                  </span>
-                </div>
-                <div className="flex items-start justify-between gap-2 border-t border-slate-100 pt-2">
-                  <span>Dischi e pastiglie ant. (marca non indicata)</span>
-                  <span className="shrink-0 rounded bg-amber-50 px-1.5 py-0.5 font-medium text-amber-800">
-                    Da chiarire
-                  </span>
-                </div>
-                <div className="flex items-start justify-between gap-2 border-t border-slate-100 pt-2">
-                  <span>Manodopera stimata</span>
-                  <span className="shrink-0 rounded bg-rose-50 px-1.5 py-0.5 font-medium text-rose-700">
-                    Sopra media
-                  </span>
-                </div>
-                <p className="border-t border-slate-100 pt-2 text-[11px] text-slate-500">
-                  Nel report completo vedi ogni voce sbloccata con prezzo di confronto e nota tecnica.
-                </p>
-              </div>
-            </aside>
-          </div>
+          </>
         )}
 
         {status === "done" && result && (
-          <section className="flex flex-col gap-5">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              <div className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm">
-                <p className="text-xs text-zinc-500">Totale preventivo</p>
-                <p className="mt-1 text-2xl font-bold">{eur(result.totale_preventivo)}</p>
+          <section className="flex flex-col gap-6">
+            {/* KPI Bento Dashboard */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-xs">
+                <p className="text-xs font-medium uppercase tracking-wide text-stone-500">Totale preventivo</p>
+                <p className="mt-2 font-mono text-3xl font-extrabold text-[#141413]">
+                  {eur(result.totale_preventivo)}
+                </p>
               </div>
-              <div className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm">
-                <p className="text-xs text-zinc-500">Risparmio potenziale stimato</p>
-                <p className="mt-1 text-2xl font-bold text-green-700">{eur(result.risparmio_potenziale)}</p>
+              <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-white p-5 shadow-xs">
+                <p className="text-xs font-medium uppercase tracking-wide text-emerald-800">
+                  Risparmio potenziale stimato
+                </p>
+                <p className="mt-2 font-mono text-3xl font-extrabold text-emerald-700">
+                  {eur(result.risparmio_potenziale)}
+                </p>
               </div>
               {result.veicolo && (
-                <div className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm sm:col-span-2 lg:col-span-1">
-                  <p className="text-xs text-zinc-500">Veicolo rilevato</p>
-                  <p className="mt-1 break-words text-sm font-semibold text-zinc-800">{result.veicolo}</p>
+                <div className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-xs sm:col-span-2 lg:col-span-1">
+                  <p className="text-xs font-medium uppercase tracking-wide text-stone-500">Veicolo rilevato</p>
+                  <p className="mt-2 break-words text-base font-bold text-[#141413]">{result.veicolo}</p>
                 </div>
               )}
             </div>
@@ -576,9 +747,9 @@ export default function Home() {
               <div
                 role="status"
                 aria-label="Controlli aritmetici sul preventivo"
-                className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
+                className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-sm text-amber-950 shadow-2xs"
               >
-                <p className="font-semibold">Controlli sui totali da verificare</p>
+                <p className="font-bold">Controlli sui totali da verificare</p>
                 <ul className="mt-2 list-disc space-y-1 pl-5">
                   {alerts.map((msg, i) => (
                     <li key={i}>{msg}</li>
@@ -587,42 +758,46 @@ export default function Home() {
               </div>
             )}
 
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-lg font-semibold">Verifica voce per voce</h2>
-              <span className="text-xs text-zinc-500">{result.totale_voci} voci</span>
+            <div className="flex items-center justify-between gap-3 border-b border-stone-200 pb-3">
+              <h2 className="text-xl font-bold tracking-tight text-[#141413]">Verifica voce per voce</h2>
+              <span className="rounded-full bg-stone-200/70 px-3 py-1 text-xs font-semibold text-stone-700">
+                {result.totale_voci} voci
+              </span>
             </div>
-            <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
+
+            <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {result.voci.map((v, i) => (
                 <Row key={i} voce={v} />
               ))}
             </ul>
 
             {result.unlocked && (
-              <p className="rounded-xl border border-green-200 bg-green-50 p-3 text-sm font-medium text-green-800">
+              <p className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-800">
                 Report completo sbloccato: tutte le voci sono visibili.
               </p>
             )}
             {error && (
-              <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+              <p role="alert" className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-medium text-rose-800">
                 {error}
               </p>
             )}
             {locked > 0 && (
-              <div className="rounded-2xl border border-green-200 bg-white p-5 shadow-md">
-                <p className="mb-3 text-sm text-zinc-700">
-                  Altre {locked} voci analizzate: prezzi di confronto e semafori.
+              <div className="rounded-3xl border border-emerald-200 bg-white p-6 shadow-md sm:p-7">
+                <p className="mb-4 text-sm font-medium text-stone-700">
+                  Ci sono altre <strong className="text-[#141413]">{locked} voci analizzate</strong> con prezzi di
+                  confronto e semafori pronti da vedere.
                 </p>
                 {!showEmail ? (
                   <button
                     type="button"
                     onClick={() => setShowEmail(true)}
-                    className="w-full rounded-xl bg-green-600 px-4 py-4 text-base font-bold text-white transition-colors hover:bg-green-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-600 focus-visible:ring-offset-2 sm:w-auto sm:min-w-80"
+                    className="w-full rounded-2xl bg-emerald-600 px-6 py-4 text-base font-bold text-white shadow-sm transition-all hover:bg-emerald-700 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 sm:w-auto sm:min-w-80"
                   >
                     Sblocca tutte le voci (gratis in beta)
                   </button>
                 ) : (
                   <form onSubmit={handleUnlock} className="flex max-w-md flex-col gap-3">
-                    <div className="rounded-lg bg-green-50 p-3 text-sm text-green-900">
+                    <div className="rounded-xl bg-emerald-50 p-3.5 text-sm text-emerald-950">
                       <strong>Fase beta gratuita:</strong> inserisci la tua email per sbloccare tutte le voci del
                       report. Nessuna carta richiesta.
                     </div>
@@ -633,16 +808,16 @@ export default function Home() {
                       placeholder="la.tua@email.it"
                       value={email}
                       onChange={(ev) => setEmail(ev.target.value)}
-                      className="rounded-lg border border-zinc-300 px-3 py-3 text-base focus:border-zinc-900 focus:outline-none focus:ring-1 focus:ring-zinc-900"
+                      className="rounded-xl border border-stone-300 bg-white px-4 py-3 text-base focus:border-[#141413] focus:outline-none focus:ring-1 focus:ring-[#141413]"
                     />
                     <button
                       type="submit"
                       disabled={paying}
-                      className="w-full rounded-xl bg-green-600 px-4 py-4 text-base font-bold text-white hover:bg-green-700 disabled:opacity-60"
+                      className="w-full rounded-2xl bg-emerald-600 px-5 py-4 text-base font-bold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-60"
                     >
                       {paying ? "Sblocco in corso…" : "Sblocca gratis il report"}
                     </button>
-                    <p className="text-xs text-zinc-500">
+                    <p className="text-xs text-stone-500">
                       L&apos;email è conservata al massimo 30 giorni insieme al report e usata solo per questo test
                       Beta. Vedi la <Link href="/privacy" className="underline">Privacy</Link>.
                     </p>
@@ -651,40 +826,40 @@ export default function Home() {
               </div>
             )}
 
-            <div>
+            <div className="pt-2">
               <button
                 type="button"
                 onClick={reset}
-                className="text-sm font-medium text-zinc-700 underline underline-offset-4 hover:text-zinc-900"
+                className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#141413] transition-colors hover:bg-stone-100"
               >
-                Analizza un altro preventivo
+                ← Analizza un altro preventivo
               </button>
             </div>
           </section>
         )}
       </main>
 
-      <footer className="mt-auto w-full border-t border-zinc-200 bg-white">
-        <div className="mx-auto max-w-4xl space-y-4 px-4 py-6 pb-8 text-xs leading-relaxed text-zinc-500 sm:px-6">
-          <div className="space-y-1">
-            <p className="font-semibold text-zinc-700">Guide Prezzi Riparazioni e Manutenzione:</p>
+      <footer className="mt-auto w-full border-t border-stone-200 bg-white">
+        <div className="mx-auto max-w-5xl space-y-4 px-4 py-8 text-xs leading-relaxed text-stone-500 sm:px-6">
+          <div className="space-y-1.5">
+            <p className="font-semibold text-stone-800">Guide Prezzi Riparazioni e Manutenzione:</p>
             <div className="flex flex-wrap gap-x-4 gap-y-1.5">
-              <Link href="/preventivo/rifacimento-frizione" className="text-blue-600 hover:underline">
+              <Link href="/preventivo/rifacimento-frizione" className="text-amber-800 hover:underline">
                 Costo Frizione
               </Link>
-              <Link href="/preventivo/cinghia-distribuzione" className="text-blue-600 hover:underline">
+              <Link href="/preventivo/cinghia-distribuzione" className="text-amber-800 hover:underline">
                 Cinghia Distribuzione
               </Link>
-              <Link href="/preventivo/dischi-pastiglie-freni" className="text-blue-600 hover:underline">
+              <Link href="/preventivo/dischi-pastiglie-freni" className="text-amber-800 hover:underline">
                 Freni
               </Link>
-              <Link href="/preventivo/sostituzione-turbina" className="text-blue-600 hover:underline">
+              <Link href="/preventivo/sostituzione-turbina" className="text-amber-800 hover:underline">
                 Turbina
               </Link>
-              <Link href="/preventivo/tagliando-completo" className="text-blue-600 hover:underline">
+              <Link href="/preventivo/tagliando-completo" className="text-amber-800 hover:underline">
                 Tagliando Auto
               </Link>
-              <Link href="/preventivo/batteria-robot-aspirapolvere" className="text-blue-600 hover:underline">
+              <Link href="/preventivo/batteria-robot-aspirapolvere" className="text-amber-800 hover:underline">
                 Batteria Robot Aspirapolvere
               </Link>
             </div>
@@ -694,11 +869,11 @@ export default function Home() {
               "Analisi generata da intelligenza artificiale a scopo puramente indicativo. I prezzi di confronto sono stime basate su medie rilevate online in Italia e non sostituiscono la valutazione di un professionista."}
           </p>
           <span className="block">
-            <Link href="/privacy" className="underline">
+            <Link href="/privacy" className="underline hover:text-stone-800">
               Privacy
             </Link>{" "}
             ·{" "}
-            <Link href="/termini" className="underline">
+            <Link href="/termini" className="underline hover:text-stone-800">
               Termini
             </Link>
           </span>
