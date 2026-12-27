@@ -38,6 +38,9 @@ export const metadata: Metadata = {
     description:
       "Confronta subito il preventivo del meccanico con le medie reali in Italia, voce per voce.",
   },
+  verification: {
+    google: "Jj90UeGt2jQZfjYwdgl3wPty_rJhjAkRii7kWKICWVk",
+  },
   robots: {
     index: true,
     follow: true,
