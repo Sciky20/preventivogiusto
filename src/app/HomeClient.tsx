@@ -201,6 +201,65 @@ function Row({ voce }: { voce: VoceAnalizzata }) {
 }
 
 
+
+const DEMO_REPORT: ReportView = {
+  reportId: "demo-quotlyx",
+  unlocked: true,
+  veicolo: "Volkswagen Golf 7 1.6 TDI (esempio)",
+  totale_preventivo: 685,
+  risparmio_potenziale: 195,
+  totale_voci: 4,
+  reconciliation_alerts: [],
+  disclaimer:
+    "Preventivo di esempio dimostrativo per mostrare il funzionamento di Quotlyx.",
+  voci: [
+    {
+      descrizione: "Olio motore 5W-30 LongLife (5L) + filtro olio",
+      tipo: "ricambio",
+      codice_oem: "03N115562B",
+      quantita: 1,
+      prezzo: 115,
+      prezzo_medio_stimato: 105,
+      semaforo: "verde",
+      nota: "Prezzo in linea con la media delle officine indipendenti in Italia.",
+      locked: false,
+    },
+    {
+      descrizione: "Kit dischi e pastiglie freno anteriori",
+      tipo: "ricambio",
+      codice_oem: null,
+      quantita: 1,
+      prezzo: 310,
+      prezzo_medio_stimato: 210,
+      semaforo: "rosso",
+      nota: "Circa 100 € sopra la fascia media online per ricambi equivalenti (Brembo/Bosch). Chiedi la marca esatta.",
+      locked: false,
+    },
+    {
+      descrizione: "Manodopera tagliando e sostituzione freni (3,5 ore)",
+      tipo: "manodopera",
+      codice_oem: null,
+      quantita: 3.5,
+      prezzo: 225,
+      prezzo_medio_stimato: 155,
+      semaforo: "rosso",
+      nota: "Tariffa di ~64 €/ora: sopra la media indipendente (40–50 €/ora) per questo intervento.",
+      locked: false,
+    },
+    {
+      descrizione: "Materiale di consumo e smaltimento rifiuti",
+      tipo: "materiale_consumo",
+      codice_oem: null,
+      quantita: 1,
+      prezzo: 35,
+      prezzo_medio_stimato: 20,
+      semaforo: "giallo",
+      nota: "Leggermente alto: in genere questa voce si attesta tra 15 e 25 €.",
+      locked: false,
+    },
+  ],
+};
+
 function buildWhatsAppMessage(report: ReportView): string {
   const rec = report as unknown as Record<string, unknown>;
   const veicolo = typeof rec.veicolo === "string" && rec.veicolo.trim() ? ` per la mia ${rec.veicolo.trim()}` : "";
@@ -237,6 +296,20 @@ export default function Home() {
   const [paying, setPaying] = useState(false);
   const [showEmail, setShowEmail] = useState(false);
   const [copiedWa, setCopiedWa] = useState(false);
+  const [analysisStep, setAnalysisStep] = useState(0);
+
+  useEffect(() => {
+    if (status !== "uploading") {
+      setAnalysisStep(0);
+      return;
+    }
+    const t1 = window.setTimeout(() => setAnalysisStep(1), 2800);
+    const t2 = window.setTimeout(() => setAnalysisStep(2), 6800);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, [status]);
   const [email, setEmail] = useState("");
   const [isDragging, setIsDragging] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
@@ -603,8 +676,54 @@ export default function Home() {
                         ? "Analisi in corso…"
                         : "Carica foto o PDF del preventivo"}
                   </button>
-
-                  <p aria-live="polite" className="mt-4 min-h-4 text-xs font-medium text-stone-600">
+          {status === "idle" && (
+            <div className="mt-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setError(null);
+                  setShowEmail(false);
+                  setResult(DEMO_REPORT);
+                  setStatus("done");
+                }}
+                className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-stone-50 px-4 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-stone-300 hover:bg-stone-100 hover:text-[#141413]"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                Non hai un preventivo ora? Prova un esempio reale →
+              </button>
+            </div>
+          )}
+          {status === "uploading" && (
+            <div className="mx-auto mt-5 max-w-md rounded-2xl border border-stone-200 bg-stone-50/90 p-4 text-left">
+              {[
+                "Lettura voci, codici ricambio e manodopera",
+                "Confronto con le fasce di prezzo medie in Italia",
+                "Calcolo margine di risparmio e messaggio WhatsApp",
+              ].map((label, idx) => {
+                const done = analysisStep > idx;
+                const active = analysisStep === idx;
+                return (
+                  <div key={label} className="flex items-center gap-2.5 py-1.5 text-xs">
+                    <span
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-bold ${
+                        done
+                          ? "bg-emerald-600 text-white"
+                          : active
+                            ? "animate-pulse bg-amber-500 text-white"
+                            : "bg-stone-200 text-stone-500"
+                      }`}
+                    >
+                      {done ? "✓" : idx + 1}
+                    </span>
+                    <span className={done || active ? "font-semibold text-[#141413]" : "text-stone-400"}>
+                      {label}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          <p aria-live="polite" className="mt-4 min-h-4 text-xs font-medium text-stone-600">
                     {status === "preparing" && "Ridimensionamento e rimozione metadati EXIF sul tuo dispositivo…"}
                     {status === "uploading" &&
                       "Lettura voci e confronto prezzi (di solito 10–30 secondi). Non chiudere la pagina."}
@@ -798,10 +917,21 @@ export default function Home() {
             </ul>
 
             {result.unlocked && (
-              <p className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-800">
-                Report completo sbloccato: tutte le voci sono visibili.
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+              <p className="text-sm font-semibold text-emerald-800">
+                {result.reportId === "demo-quotlyx"
+                  ? "Stai vedendo un preventivo di esempio · Carica il tuo per un'analisi reale."
+                  : "Report completo sbloccato: tutte le voci sono visibili."}
               </p>
-            )}
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="print:hidden inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-white px-3.5 py-1.5 text-xs font-bold text-emerald-900 shadow-2xs transition-colors hover:bg-emerald-100"
+              >
+                Stampa / Salva PDF
+              </button>
+            </div>
+          )}
           {result.unlocked && (() => {
             const waText = buildWhatsAppMessage(result);
             const waHref = `https://wa.me/?text=${encodeURIComponent(waText)}`;
